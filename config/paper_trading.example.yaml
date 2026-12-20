@@ -1,0 +1,31 @@
+# Paper trading on an Alpaca paper account.
+mode: paper
+market: us_equity
+trading_session:
+  mode: regular
+  pre_open_lead_min: 15  # Plan 15 minutes before the open.
+  post_close_lag_min: 5  # Review 5 minutes after the close.
+harness:
+  name: DayWeave
+  params:
+    llm:
+      model: openai/gpt-6-astra  # Override with --model for a different tool-capable model.
+      max_tokens: 4096
+      max_iters: 12
+    memory:
+      enabled: true
+      benchmark_id: paper_example
+    sandbox:
+      enabled: true
+      network_mode: isolated
+
+cost:
+  enabled: true
+  model: alpaca_fees
+macro_filter:
+  method: rules
+
+universe_file: config/universe_data.yaml
+tick: 20min                      # Interval between paper decisions.
+horizon: 1d
+search_backend: none

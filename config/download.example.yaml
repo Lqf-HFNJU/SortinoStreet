@@ -1,0 +1,68 @@
+# Data for config/backtest.small.yaml. December 14–15 provide warmup.
+# Each standard QCOM option contract requires a separate minute-bar request.
+dataset:
+  name: us_equity_example
+  root: datasets
+  start: "2026-12-16"
+  end: "2026-12-18"
+  warmup_sessions: 2
+  calendar: XNYS
+  universe: [QCOM, QQQ]
+
+workers: 4
+validation:
+  min_regular_coverage: 0.90
+  require_regular_coverage: [QCOM, QQQ]
+
+http:
+  timeout_seconds: 60
+  retries: 4
+  backoff_seconds: 1
+  requests_per_minute: 120
+
+providers:
+  massive:
+    requests_per_minute: 4.8  # Set this to match your plan.
+
+bars:
+  enabled: true
+  chunk_days: 28
+
+options:
+  enabled: true
+  underlyings: [QCOM]
+  max_dte: 90
+  strike_band: null
+  include_next_session: false  # Stop contract snapshots on Friday, December 18.
+  exclude_nonstandard: true
+
+fundamentals:
+  enabled: true
+  history_years: 5
+  profiles: true
+  corporate_actions: true
+  earnings: true
+
+macro:
+  enabled: true
+  series:
+    y3m: DGS3MO
+    y2: DGS2
+    y10: DGS10
+    y30: DGS30
+    dollar: DTWEXBGS
+    wti: DCOILWTICO
+    brent: DCOILBRENTEU
+    natgas: DHHNGSP
+  proxies:
+    qqq: QQQ
+  btc: false
+
+news:
+  enabled: true
+  providers: [massive, alpaca, finnhub]
+  chunk_days: 7
+  include_content: false
+  availability_lag_seconds: 0
+  classification:
+    method: rules

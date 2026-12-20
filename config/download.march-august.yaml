@@ -1,0 +1,92 @@
+# Build fresh inputs for examples/benchmark/march-august.yaml.
+# Historical options can require many thousands of requests. Check your
+# provider entitlements and adjust the rate limits before starting.
+dataset:
+  name: march-august
+  root: datasets
+  start: "2026-03-01"
+  end: "2026-08-31"
+  warmup_sessions: 10
+  calendar: XNYS
+  # The final five ETFs are for reference. The benchmark trades the 39
+  # instruments listed in config/universe_data.yaml.
+  universe: [
+    SNDK, LITE, MRVL, MU, INTC, AMD, QCOM, ORCL, PLTR, AVGO,
+    SNXX, LITX, MVLL, MUU, MUD, INTW,
+    AMDL, AMDD, DAMD, AMDY, QCML, QCMD, ORCX, ORCS, PLTU, PLTD, PLTZ, PLTY, AVGX, AVS, AVGW,
+    SOXX, SOXL, SOXS, QQQ, TQQQ, SQQQ, SPY, DIA,
+    GLD, SLV, USO, UUP, VIXY
+  ]
+
+workers: 4
+validation:
+  # Enforce the threshold for the underlying stocks and benchmark ETFs.
+  # Sparse leveraged and inverse ETFs still appear in the coverage report.
+  min_regular_coverage: 0.90
+  require_regular_coverage: [SNDK, LITE, MRVL, MU, INTC, AMD, QCOM, ORCL, PLTR, AVGO, SPY, QQQ, DIA]
+
+http:
+  timeout_seconds: 60
+  retries: 4
+  backoff_seconds: 1
+  requests_per_minute: 120
+
+providers:
+  massive:
+    # At this conservative rate a full build can take weeks. Set your plan's rate.
+    requests_per_minute: 4.8
+
+bars:
+  enabled: true
+  chunk_days: 28
+
+options:
+  enabled: true
+  underlyings: [SNDK, LITE, MRVL, MU, INTC, AMD, QCOM, ORCL, PLTR, AVGO]
+  max_dte: 122  # Include expirations through 2026-12-31.
+  strike_band: null
+  include_next_session: true
+  exclude_nonstandard: true
+
+fundamentals:
+  enabled: true
+  history_years: 5
+  profiles: true
+  corporate_actions: true
+  earnings: true  # Historical report dates from Alpha Vantage.
+
+macro:
+  enabled: true
+  series:
+    y3m: DGS3MO
+    y2: DGS2
+    y10: DGS10
+    y30: DGS30
+    dollar: DTWEXBGS
+    wti: DCOILWTICO
+    brent: DCOILBRENTEU
+    natgas: DHHNGSP
+  proxies:
+    spy: SPY
+    qqq: QQQ
+    dia: DIA
+    vixy: VIXY
+    uup: UUP
+    uso: USO
+    gld: GLD
+    slv: SLV
+    ibit: IBIT  # Auxiliary ETF bars. BTC prices come from Alpaca.
+  btc: true
+
+news:
+  enabled: true
+  providers: [massive, alpaca, finnhub]
+  chunk_days: 7
+  include_content: false
+  availability_lag_seconds: 0
+  classification:
+    # Configure the news model and gateway with NEWS_LLM_* in .env.
+    method: llm
+    batch_size: 20
+    temperature: 0.0
+    max_tokens: 4096

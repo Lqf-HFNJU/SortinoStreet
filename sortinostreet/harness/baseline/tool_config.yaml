@@ -1,0 +1,10 @@
+# Baseline tool declaration, interpreted as a subset of the core catalog.
+# Additional tools require contribute_tools() and registry validation.
+
+# `all` offers every core tool available in the episode. Memory, skills,
+# sandbox, phases, and reflection are not part of this harness.
+core_tools: all
+
+# The baseline has no skills subsystem — no playbooks, no load_skill tool, no "## Skills" prompt
+# block. Nothing on this arm reads the key; it is here to keep the two files the same shape.
+skills: []

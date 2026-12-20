@@ -1,0 +1,27 @@
+# Run after downloading config/download.example.yaml. No Docker image is needed.
+mode: backtest
+market: us_equity
+trading_session:
+  mode: regular
+  pre_open_lead_min: 15
+  post_close_lag_min: 5
+universe: [QCOM, QQQ]
+backtest:
+  dataset: us_equity_example
+  datasets_root: datasets
+  start_date: "2026-12-16"
+  end_date: "2026-12-18"
+  decision_interval_min: 20
+harness:
+  name: DayWeave
+  params:
+    llm:
+      model: ""  # e.g. --model openai/gpt-6-astra
+    sandbox:
+      enabled: false
+    memory:
+      enabled: false
+cost:
+  enabled: true
+  model: alpaca_fees
+search_backend: none

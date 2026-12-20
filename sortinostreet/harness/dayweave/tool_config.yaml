@@ -1,0 +1,19 @@
+# DayWeave tool declaration. Keep the prompt and selected tools
+# consistent. core_tools selects a subset of the benchmark catalog; additional
+# tools require contribute_tools() and registry validation. The run features
+# may narrow the selection further.
+
+# `all` = offer whatever the world built, and keep tracking the catalog as it grows. The world
+# still decides (no option data in the dataset => no option tools, here or anywhere).
+# Pin an explicit subset instead to freeze an arm against catalog drift, e.g.
+#   core_tools: [get_bars, get_quote, get_news, get_account_status, get_universe,
+#                place_equity_order, cancel_order, close_position]
+core_tools: all
+
+# Which skill playbooks to load (and name in the "## Skills" prompt block + load_skill's enum).
+# A list, like core_tools, because the selection IS part of the prompt.
+#   all  = every playbook that applies to this run's mode (see each SKILL.md's `modes:`)
+#   []   = none — drops the load_skill tool and the "## Skills" block entirely
+# Or pin a subset, e.g. to ablate option know-how while keeping the option TOOLS:
+#   skills: [advanced-orders, trading-costs]
+skills: all

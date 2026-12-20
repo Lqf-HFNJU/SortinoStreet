@@ -1,0 +1,77 @@
+# Tradable stocks, their related ETFs, and sector/index ETFs.
+# Stock ETF entries: [ticker, leverage, direction, name].
+# Direction: long | short | income. Option chains are discovered at runtime.
+
+stocks:
+  SNDK:
+    name: SanDisk
+    sector: memory/storage
+    etfs:
+      - [SNXX, "2x", long, "Tradr 2X Long SNDK"]
+  LITE:
+    name: Lumentum
+    sector: optical comms
+    etfs:
+      - [LITX, "2x", long, "Tradr 2X Long LITE"]
+  MRVL:
+    name: Marvell
+    sector: semiconductors
+    etfs:
+      - [MVLL, "2x", long, "GraniteShares 2X Long MRVL"]
+  MU:
+    name: Micron
+    sector: memory/storage
+    etfs:
+      - [MUU, "2x", long, "Direxion Daily MU Bull 2X"]
+      - [MUD, "1x", short, "Direxion Daily MU Bear 1X"]
+  INTC:
+    name: Intel
+    sector: CPUs
+    etfs:
+      - [INTW, "2x", long, "GraniteShares 2X Long INTC"]
+  AMD:
+    name: AMD
+    sector: CPU/AI accelerators
+    etfs:
+      - [AMDL, "2x", long, "GraniteShares 2X Long AMD"]
+      - [AMDD, "1x", short, "Direxion Daily AMD Bear 1X"]
+      - [DAMD, "2x", short, "Defiance Daily Target 2X Short AMD"]
+      - [AMDY, "1x", income, "YieldMax AMD Option Income"]
+  QCOM:
+    name: Qualcomm
+    sector: semiconductors
+    etfs:
+      - [QCML, "2x", long, "GraniteShares 2X Long QCOM"]
+      - [QCMD, "1x", short, "Direxion Daily QCOM Bear 1X"]
+  ORCL:
+    name: Oracle
+    sector: cloud/software
+    etfs:
+      - [ORCX, "2x", long, "Defiance Daily Target 2X Long ORCL"]
+      - [ORCS, "1x", short, "Direxion Daily ORCL Bear 1X"]
+  PLTR:
+    name: Palantir
+    sector: AI software
+    etfs:
+      - [PLTU, "2x", long, "Direxion Daily PLTR Bull 2X"]
+      - [PLTD, "1x", short, "Direxion Daily PLTR Bear 1X"]
+      - [PLTZ, "2x", short, "Defiance Daily Target 2X Short PLTR"]
+      - [PLTY, "1x", income, "YieldMax PLTR Option Income"]
+  AVGO:
+    name: Broadcom
+    sector: semiconductors
+    etfs:
+      - [AVGX, "2x", long, "Defiance Daily Target 2X Long AVGO"]
+      - [AVS, "1x", short, "Direxion Daily AVGO Bear 1X"]
+      - [AVGW, "1x", income, "Roundhill AVGO WeeklyPay"]
+
+# Sector/index ETF entries: [leverage, direction, tracks, name].
+sector_etfs:
+  SOXX: ["1x", long, Semiconductors, "iShares Semiconductor ETF"]
+  SOXL: ["3x", long, Semiconductors, "Direxion Daily Semiconductor Bull 3X"]
+  SOXS: ["3x", short, Semiconductors, "Direxion Daily Semiconductor Bear 3X"]
+  QQQ: ["1x", long, Nasdaq-100, "Invesco QQQ Trust"]
+  TQQQ: ["3x", long, Nasdaq-100, "ProShares UltraPro QQQ"]
+  SQQQ: ["3x", short, Nasdaq-100, "ProShares UltraPro Short QQQ"]
+  SPY: ["1x", long, S&P 500, "SPDR S&P 500 ETF"]
+  DIA: ["1x", long, Dow Jones, "SPDR Dow Jones Industrial Average ETF"]

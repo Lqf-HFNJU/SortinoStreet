@@ -1,0 +1,73 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+# Keep the distribution name consistent with __about__.APP_NAME.
+name = "sortinostreet"
+dynamic = ["version"]
+description = "A benchmark for evaluating LLM trading agents' risk-adjusted performance (live paper-trading + backtest)."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+classifiers = [
+    "Operating System :: POSIX",
+    "Programming Language :: Python :: 3",
+]
+dependencies = [
+    "pydantic>=2.0",
+    "pydantic-settings>=2.0",
+    "pyyaml>=6.0",
+    "alpaca-py>=0.20",
+    "pandas>=2.0",
+    "pyarrow",
+    "exchange-calendars>=4.5",
+    "litellm>=1.75",              # one client for every LLM provider (anthropic/openai/deepseek/…)
+    "mcp>=1.0,<2",
+    "requests",
+    "anyio",
+    "numpy",
+]
+
+[project.optional-dependencies]
+data = ["yfinance>=0.2"]
+web = ["beautifulsoup4", "lxml", "ddgs"]   # web_fetch + web_search (DuckDuckGo)
+
+[project.scripts]
+# CLI command name. Keep in sync with __about__.APP_NAME.
+sortinostreet = "sortinostreet.cli:main"
+sortinostreet-evaluate = "sortinostreet.evaluation.trajectory_metrics:main"
+sortinostreet-export-run = "sortinostreet.evaluation.export_run:main"
+sortinostreet-download = "sortinostreet.data.acquisition.__main__:main"
+
+[tool.hatch.version]
+path = "sortinostreet/__about__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["sortinostreet"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"config/backtest.example.yaml" = "sortinostreet/config/backtest.example.yaml"
+"config/backtest.small.yaml" = "sortinostreet/config/backtest.small.yaml"
+"config/paper_trading.example.yaml" = "sortinostreet/config/paper_trading.example.yaml"
+"config/download.example.yaml" = "sortinostreet/config/download.example.yaml"
+"config/download.march-august.yaml" = "sortinostreet/config/download.march-august.yaml"
+"config/download.september-october.yaml" = "sortinostreet/config/download.september-october.yaml"
+"config/universe_data.yaml" = "sortinostreet/config/universe_data.yaml"
+"skills" = "sortinostreet/skills"
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/README.md",
+    "/LICENSE*",
+    "/pyproject.toml",
+    "/.env.example",
+    "/cli.py",
+    "/evaluate.py",
+    "/sortinostreet",
+    "/config",
+    "/skills",
+    "/docs",
+    "/examples",
+]

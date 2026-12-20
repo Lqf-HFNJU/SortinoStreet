@@ -1,0 +1,42 @@
+# Use a fresh --benchmark-id for each independent run.
+mode: backtest
+market: us_equity
+trading_session:
+  mode: regular
+  pre_open_lead_min: 15  # Plan at 09:15 ET.
+  post_close_lag_min: 5  # Review at 16:05 ET.
+backtest:
+  dataset: march-august
+  datasets_root: datasets
+  start_date: "2026-03-01"
+  end_date: "2026-08-31"
+  decision_interval_min: 20
+  margin_multiplier: 4.0
+harness:
+  name: DayWeave
+  params:
+    llm:
+      model: ""  # e.g. --model openai/gpt-6-astra
+      max_tokens: 32768
+      max_iters: 30
+      prompt_cache: true
+    memory:
+      enabled: true
+      benchmark_id: march-august-trial
+    sandbox:
+      enabled: true
+      network_mode: auto
+cost:
+  enabled: true
+  model: alpaca_fees
+macro_filter:
+  method: rules
+starting_cash: 100000
+universe_file: config/universe_data.yaml
+tick: 5min
+horizon: 5d
+max_windows: null
+ignore_market_hours: false
+search_backend: duckduckgo
+cache_enabled: true
+data_overrides: {}

@@ -1,0 +1,74 @@
+{
+  "upstream": "https://github.com/lobehub/lobe-icons",
+  "commit": "a94750e3f5f8fc33757b839d85030e742284e43a",
+  "license": "MIT",
+  "license_file": "LICENSE.lobe-icons",
+  "icons": [
+    {
+      "file": "deepseek.svg",
+      "brand": "DeepSeek",
+      "official_url": "https://deepseek.com",
+      "source": "https://raw.githubusercontent.com/lobehub/lobe-icons/a94750e3f5f8fc33757b839d85030e742284e43a/packages/static-svg/icons/deepseek-color.svg"
+    },
+    {
+      "file": "gemini.svg",
+      "brand": "Gemini",
+      "official_url": "https://deepmind.google/technologies/gemini",
+      "source": "https://raw.githubusercontent.com/lobehub/lobe-icons/a94750e3f5f8fc33757b839d85030e742284e43a/packages/static-svg/icons/gemini-color.svg"
+    },
+    {
+      "file": "zai.svg",
+      "brand": "Z.ai",
+      "official_url": "https://z.ai",
+      "source": "https://raw.githubusercontent.com/lobehub/lobe-icons/a94750e3f5f8fc33757b839d85030e742284e43a/packages/static-svg/icons/zai.svg"
+    },
+    {
+      "file": "openai.svg",
+      "brand": "OpenAI",
+      "official_url": "https://openai.com",
+      "source": "https://raw.githubusercontent.com/lobehub/lobe-icons/a94750e3f5f8fc33757b839d85030e742284e43a/packages/static-svg/icons/openai.svg"
+    },
+    {
+      "file": "grok.svg",
+      "brand": "Grok",
+      "official_url": "https://grok.x.ai",
+      "source": "https://raw.githubusercontent.com/lobehub/lobe-icons/a94750e3f5f8fc33757b839d85030e742284e43a/packages/static-svg/icons/grok.svg"
+    },
+    {
+      "file": "hunyuan.svg",
+      "brand": "Hunyuan",
+      "official_url": "https://hunyuan.tencent.com",
+      "source": "https://raw.githubusercontent.com/lobehub/lobe-icons/a94750e3f5f8fc33757b839d85030e742284e43a/packages/static-svg/icons/hunyuan-color.svg"
+    },
+    {
+      "file": "kimi.svg",
+      "brand": "Kimi",
+      "official_url": "https://kimi.moonshot.cn",
+      "source": "https://raw.githubusercontent.com/lobehub/lobe-icons/a94750e3f5f8fc33757b839d85030e742284e43a/packages/static-svg/icons/kimi-color.svg"
+    },
+    {
+      "file": "qwen.svg",
+      "brand": "Qwen",
+      "official_url": "https://huggingface.co/Qwen",
+      "source": "https://raw.githubusercontent.com/lobehub/lobe-icons/a94750e3f5f8fc33757b839d85030e742284e43a/packages/static-svg/icons/qwen-color.svg"
+    },
+    {
+      "file": "claude.svg",
+      "brand": "Claude",
+      "official_url": "https://claude.ai/",
+      "source": "https://raw.githubusercontent.com/lobehub/lobe-icons/a94750e3f5f8fc33757b839d85030e742284e43a/packages/static-svg/icons/claude-color.svg"
+    },
+    {
+      "file": "minimax.svg",
+      "brand": "MiniMax",
+      "official_url": "https://www.minimax.io/",
+      "source": "https://raw.githubusercontent.com/lobehub/lobe-icons/a94750e3f5f8fc33757b839d85030e742284e43a/packages/static-svg/icons/minimax-color.svg"
+    },
+    {
+      "file": "bytedance.svg",
+      "brand": "ByteDance Seed",
+      "official_url": "https://seed.bytedance.com/",
+      "source": "https://raw.githubusercontent.com/lobehub/lobe-icons/a94750e3f5f8fc33757b839d85030e742284e43a/packages/static-svg/icons/bytedance-color.svg"
+    }
+  ]
+}

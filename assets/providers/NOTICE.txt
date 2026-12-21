@@ -1,0 +1,4 @@
+Model/product brand marks from LobeHub Icons, pinned to commit a94750e3f5f8fc33757b839d85030e742284e43a.
+The MIT license is included in LICENSE.lobe-icons. Source URLs are in sources.json.
+Brand names and marks belong to their respective owners; their inclusion identifies models and does not imply endorsement.
+Kimi has a white mark and should be placed on a dark tile. Preserve the original colors and gradients.

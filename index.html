@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9f8f3">
+  <title>SortinoStreet — Evaluating Persistent LLM Traders Against the Tape</title>
+  <meta name="description" content="Explore the SortinoStreet trading environment and DayWeave harness. Follow eight LLM agents through 15 paper-trading sessions and compare 148 backtests.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="demo.css">
+  <script defer src="assets/demo.js"></script>
+  <script defer src="assets/curves.js"></script>
+  <script defer src="assets/orders.js"></script>
+  <script defer src="common.js?v=5"></script>
+  <script defer src="hero.js?v=5"></script>
+  <script defer src="demo-session.js"></script>
+  <script defer src="demo.js"></script>
+  <script defer src="choices.js"></script>
+  <script defer src="trading.js"></script>
+  <script defer src="backtests.js"></script>
+</head>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" class="symbolbank" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="file" viewBox="0 0 24 24"><path d="M6 2h8l5 5v14H5V2Zm7 0v6h6M8 12h8m-8 4h6"/></symbol>
+  <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M12 0c6.63 0 12 5.276 12 11.79-.001 5.067-3.29 9.567-8.175 11.187-.6.118-.825-.25-.825-.56 0-.398.015-1.665.015-3.242 0-1.105-.375-1.813-.81-2.181 2.67-.295 5.475-1.297 5.475-5.822 0-1.297-.465-2.344-1.23-3.169.12-.295.54-1.503-.12-3.125 0 0-1.005-.324-3.3 1.209a11.32 11.32 0 00-3-.398c-1.02 0-2.04.133-3 .398-2.295-1.518-3.3-1.209-3.3-1.209-.66 1.622-.24 2.83-.12 3.125-.765.825-1.23 1.887-1.23 3.169 0 4.51 2.79 5.527 5.46 5.822-.345.294-.66.81-.765 1.577-.69.31-2.415.81-3.495-.973-.225-.354-.9-1.223-1.845-1.209-1.005.015-.405.56.015.781.51.28 1.095 1.327 1.23 1.666.24.663 1.02 1.93 4.035 1.385 0 .988.015 1.916.015 2.196 0 .31-.225.664-.825.56C3.303 21.374-.003 16.867 0 11.791 0 5.276 5.37 0 12 0z"/></symbol>
+  <symbol id="quote" viewBox="0 0 24 24"><path d="M4 7h6v6q0 4-5 6m-1-12v6h6m4-6h6v6q0 4-5 6m-1-12v6h6"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M5 5 19 19M19 5 5 19"/></symbol>
+  <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v5m10-5v5M3 11h18"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+  <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="m7 5 12 7-12 7Z"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" stroke-linecap="butt" d="M8 5v14M16 5v14"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M14 4h6v6M4 14v6h6M20 4l-6 6M4 20l6-6"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  <symbol id="models" viewBox="0 0 24 24"><path d="M12 3 2 8l10 5 10-5-10-5Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></symbol>
+  <symbol id="tag" viewBox="0 0 24 24"><path d="M3 3h9l10 10-9 9L3 12Z"/><circle cx="8" cy="8" r="1.2"/></symbol>
+  <symbol id="sliders" viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2.3"/><circle cx="15" cy="17" r="2.3"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M3 7h18M3 17h18"/></symbol>
+  <symbol id="reset" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 1 5M4 5v6h6"/></symbol>
+  <symbol id="terminal" viewBox="0 0 24 24"><path d="m4 6 6 6-6 6m9-1h7"/></symbol>
+  <symbol id="pulse" viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></symbol>
+  <symbol id="journal" viewBox="0 0 24 24"><path d="M6 20V5q0-2 2-2h11v15H8q-2 0-2 2t2 2h11M10 7h5m-5 4h3"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+  <symbol id="history" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M3 6h.5M3 12h.5M3 18h.5"/></symbol>
+</svg>
+<header class="masthead">
+  <div class="wrap bar">
+    <a href="#top" class="brand"><img src="assets/mark.svg" width="32" height="31" alt="">SortinoStreet</a>
+    <nav id="navigation" aria-label="Main">
+      <a href="#overview">Overview</a>
+      <a href="#agent">Trading Desk</a>
+      <a href="#findings">Findings</a>
+      <a href="#paper">Paper Trading</a>
+      <a href="#orders">Order Blotter</a>
+      <a href="#backtests">Historical Backtests</a>
+    </nav>
+    <button class="btn cite-btn" data-dialog="citation"><svg class="ico"><use href="#quote"/></svg>Cite</button>
+    <button class="menu-button plain" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation"><svg class="ico"><use href="#menu"/></svg></button>
+  </div>
+</header>
+<main>
+  <div class="hero" id="research">
+    <div class="wrap hero-content">
+      <div class="intro">
+        <div class="kicker"><i></i>LLM trading benchmark</div>
+        <h1>SortinoStreet</h1>
+        <p class="subtitle">Evaluating Persistent LLM Traders Against the Tape</p>
+        <div class="actions">
+          <a href="#findings" class="btn primary">Explore Performance <svg class="ico down"><use href="#arrow"/></svg></a>
+          <button class="btn" data-dialog="paper-abstract"><svg class="ico"><use href="#file"/></svg>Read Abstract</button>
+          <a class="btn" href="https://github.com/Lqf-HFNJU/SortinoStreet" target="_blank" rel="noopener noreferrer" aria-label="Code on GitHub (opens in a new tab)"><svg class="ico" aria-hidden="true"><use href="#github"/></svg>Code</a>
+        </div>
+      </div>
+    </div>
+    <div class="art" aria-hidden="true">
+      <svg class="sky" viewBox="0 0 960 440" preserveAspectRatio="none" fill="none">
+        <defs>
+          <pattern id="papergrid" width="54" height="54" patternUnits="userSpaceOnUse">
+            <path d="M0 54V0H54" stroke="#5a5645" stroke-opacity=".17" stroke-width="1"/>
+          </pattern>
+          <linearGradient id="skyFade"><stop stop-color="white" stop-opacity="0"/><stop offset=".5" stop-color="white"/><stop offset="1" stop-color="white"/></linearGradient>
+          <mask id="fade"><rect width="960" height="440" fill="url(#skyFade)"/></mask>
+          <clipPath id="city"><path d="M0 0h960v41L654 93 436 299l-85-57-80-14-162 92L0 416Z"/></clipPath>
+        </defs>
+        <g mask="url(#fade)" clip-path="url(#city)">
+          <rect width="960" height="440" fill="url(#papergrid)"/>
+          <g id="candles"></g>
+          <path d="M211 108h10m-5-5v10m156 48h12m-6-6v12M534 54h12m-6-6v12m318-6h12m-6-6v12M101 270h14m-7-7v14" stroke="#4a423a" stroke-width="1.2"/>
+        </g>
+      </svg>
+      <img src="assets/street.webp" width="2304" height="1056" fetchpriority="high" alt="">
+    </div>
+    <canvas class="candle-trail" inert aria-hidden="true"></canvas>
+  </div>
+  <noscript>Please enable JavaScript to explore the saved trading records.</noscript>
+  <section id="overview" class="wrap section" aria-labelledby="overview-title">
+    <h2 id="overview-title">Overview</h2>
+    <p class="overview-lead">Can an LLM grow a portfolio while limiting drawdowns across trading days? We test each model over consecutive market sessions after its release.</p>
+    <div class="method">
+      <div class="method-text">
+        <div class="kicker"><i></i>Fig. 1 · Trading environment</div>
+        <h3>SortinoStreet</h3>
+        <p>Each agent starts with $100,000 in cash. It can trade 10 US technology stocks, options on those stocks and 29 ETFs. Cash, positions and open orders carry over between sessions.</p>
+        <p>At each decision window, the agent sees its account and recent fills. It can check prices, news and company fundamentals, then place or cancel orders through a shared tool interface.</p>
+        <p>In <strong>paper trading</strong>, Alpaca processes orders in real time. In <strong>backtests</strong>, a local simulator matches orders against historical one-minute bars.</p>
+      </div>
+      <button class="diagram" data-figure="Fig. 1 · SortinoStreet environment" aria-label="Enlarge Figure 1, the SortinoStreet environment" aria-haspopup="dialog">
+        <img src="assets/environment_overview.webp" width="2560" height="1524" alt="Agents use shared market research, account and order tools in two execution modes. Both track buying power, trading costs and positions. Web search is available in paper trading.">
+        <svg class="ico"><use href="#expand"/></svg>
+      </button>
+    </div>
+    <div class="method">
+      <div class="method-text">
+        <div class="kicker"><i></i>Fig. 2 · Reference harness</div>
+        <h3>DayWeave</h3>
+        <p>Before the open, the agent reviews overnight developments and writes a plan. During market hours, it can trade at scheduled intervals. After the close, it reviews the day’s decisions.</p>
+        <p>Each window starts a fresh conversation. The agent carries context forward through <strong>recent notes</strong>, a <strong>daily plan</strong> and <strong>lessons from earlier sessions</strong>. It can run Python analyses, estimate fees and load playbooks for tasks such as options trading.</p>
+      </div>
+      <button class="diagram" data-figure="Fig. 2 · DayWeave harness" aria-label="Enlarge Figure 2, the DayWeave harness" aria-haspopup="dialog">
+        <img src="assets/harness_overview.webp" width="2560" height="960" alt="DayWeave connects pre-market planning, intraday trading windows and post-market review through agent-written memory, analysis tools and reusable skills.">
+        <svg class="ico"><use href="#expand"/></svg>
+      </button>
+    </div>
+  </section>
+  <section id="agent" class="wrap section divider" aria-labelledby="agent-title">
+    <div class="section-title">
+      <div>
+        <h2 id="agent-title">A Day on the Trading Desk</h2>
+        <p class="summary">Take the agent’s seat with $100,000 in simulated capital. Read the tape, manage your positions and review your P&amp;L after the bell.</p>
+      </div>
+      <button class="link" id="demo-reset" title="Return to pre-market and clear all orders, notes and tool calls"><svg class="ico"><use href="#reset"/></svg>Reset Session</button>
+    </div>
+    <div class="desk">
+      <div class="desk-head">
+        <div class="desk-id"><svg class="ico"><use href="#terminal"/></svg>DayWeave <span>/</span> <span>Sep 14, 2026 · ET</span></div>
+        <span class="desk-mode">Simulated Trading</span>
+        <button id="demo-trace" aria-haspopup="dialog"><svg class="ico"><use href="#history"/></svg>Activity Log <span>0</span></button>
+      </div>
+      <div class="desk-times" role="group" aria-label="Choose a decision window in Eastern time"></div>
+      <div class="desk-grid">
+        <div class="desk-menu">
+          <div id="demo-tools" role="group" aria-label="Select a tool"></div>
+        </div>
+        <div class="desk-main">
+          <div class="desk-command">
+            <code id="demo-function"></code>
+            <button class="desk-run" id="demo-run"></button>
+          </div>
+          <p id="demo-hint"></p>
+          <div class="desk-input">
+            <div class="desk-label">Input</div>
+            <div id="demo-params"></div>
+          </div>
+          <div class="desk-output">
+            <div class="desk-label">Output</div>
+            <div role="group" id="demo-format" aria-label="Tool response format">
+              <button aria-pressed="true">Preview</button>
+              <button aria-pressed="false">JSON</button>
+            </div>
+          </div>
+          <div id="demo-response" role="region" aria-label="Tool output" tabindex="0"></div>
+          <div id="demo-announcement" role="status"></div>
+        </div>
+        <div class="desk-state">
+          <div class="desk-label">Account equity</div>
+          <div id="demo-equity"></div>
+          <dl id="demo-balances"></dl>
+          <div id="demo-fills" hidden></div>
+          <button id="demo-context" aria-haspopup="dialog">Agent snapshot <svg class="ico"><use href="#expand"/></svg></button>
+          <div class="desk-memory">
+            <div class="desk-label"><svg class="ico"><use href="#journal"/></svg>Memory</div>
+            <div id="demo-memory"></div>
+          </div>
+        </div>
+      </div>
+      <div class="desk-foot">
+        <div id="demo-guide"></div>
+        <button id="demo-next"></button>
+      </div>
+    </div>
+    <p class="caption"><b>For illustration only.</b> This demo uses historical data, preset inputs and abridged responses. It allows one active stock order and one active option order per window. In SortinoStreet, agents can choose their own parameters, call tools repeatedly and submit multiple orders in the same trading window.</p>
+  </section>
+  <section id="findings" aria-labelledby="findings-title">
+    <div class="wrap section">
+      <h2 id="findings-title">Key findings</h2>
+      <div class="experiments">
+        <article>
+          <h3 class="kicker"><i></i>Prospective paper trading</h3>
+          <p class="result"><strong>4 of 8</strong> accounts finished in profit</p>
+          <p>Over 15 sessions, Hy4 preview led the agents at <b>+2.71%</b>. Three agents beat SPY (+1.39%). QQQ led overall at +6.57%.</p>
+          <p>All four profitable accounts had higher average gross exposure than any of the four that lost money.</p>
+          <a class="link" href="#paper">Replay the sessions <svg class="ico down"><use href="#arrow"/></svg></a>
+        </article>
+        <article>
+          <h3 class="kicker"><i></i>Long-term backtests</h3>
+          <p class="result"><strong>7 of 9</strong> models had both winning and losing runs</p>
+          <p>With decisions every 20 minutes, agents kept similar trading habits across runs on the same 127 sessions. Returns varied widely.</p>
+          <p>Kimi K2.5 led on mean return (<b>+15.30%</b>). Claude Opus 4.6 earned a profit in all three runs and led on mean Sortino ratio (<b>3.36</b>).</p>
+          <a class="link" href="#backtests">Compare runs <svg class="ico down"><use href="#arrow"/></svg></a>
+        </article>
+        <article>
+          <h3 class="kicker"><i></i>Decision frequency</h3>
+          <p class="result"><strong>80%</strong> fewer filled orders with daily decisions</p>
+          <p>Across nine models, switching from 20-minute to daily decisions also cut same-day round trips by <b>93%</b>. Average volatility barely changed.</p>
+          <p>Each of the four intervals gave at least one model its highest mean Sortino ratio.</p>
+          <button class="link" data-figure="Fig. 4 · Decision frequency" aria-haspopup="dialog">
+            View Figure 4 <svg class="ico"><use href="#expand"/></svg>
+            <img hidden src="assets/frequency.webp" width="2560" height="949" alt="Mean Sortino ratios, interval rankings and risk and activity relative to 20-minute decisions. Results in panel (c) weight the nine models equally.">
+          </button>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section id="paper" class="wrap section">
+    <div class="section-title">
+      <div>
+        <h2>Paper Trading</h2>
+        <p class="summary">Sep 14 – Oct 2, 2026 <span>·</span> 15 sessions <span>·</span> 8 models</p>
+      </div>
+      <div class="segment" id="units" role="group" aria-label="Chart units">
+        <button data-unit="percent" aria-pressed="true">Net return <span>%</span></button>
+        <button data-unit="usd" aria-pressed="false">Equity <span>$</span></button>
+      </div>
+    </div>
+    <div class="panel paper-box">
+      <div class="plot-side">
+        <div class="plot-controls">
+          <div class="when"><svg class="ico"><use href="#clock"/></svg><output id="paper-time" for="paper-slider" aria-live="off"></output></div>
+          <div class="filters">
+            <div class="select date-select">
+              <select id="session" aria-label="Zoom to paper trading session"><option value="">All sessions</option></select>
+            </div>
+            <button class="plain icon-btn" id="expand-plot" aria-label="Expand trading chart" title="Expand chart"><svg class="ico"><use href="#expand"/></svg></button>
+          </div>
+        </div>
+        <div id="chart" class="paper-chart" role="group" aria-label="Minute-by-minute paper trading chart">
+          <canvas aria-label="Figure 3. Paper accounts and reference baselines during US market hours. Use the time slider to read values." role="img"></canvas>
+          <div id="markers"></div>
+          <div id="hover-note" hidden></div>
+        </div>
+        <div class="transport">
+          <button class="play" id="replay" aria-label="Play replay" title="Play replay"><svg class="ico"><use href="#play"/></svg></button>
+          <input type="range" min="0" max="5864" value="5864" id="paper-slider" aria-label="Paper trading time">
+          <button id="speed" class="plain speed" title="Change playback speed" aria-label="Change playback speed">1×</button>
+        </div>
+        <div class="chart-footer" id="chart-footer"></div>
+      </div>
+      <div class="legend">
+        <div class="legend-head"><span>Model</span><span class="unit-heading">Return</span></div>
+        <div id="agents"></div>
+        <div class="legend-head base-head"><span>Benchmarks</span><button id="toggle-bench" class="plain">Hide</button></div>
+        <div id="baselines"></div>
+      </div>
+      <div id="chart-note" hidden>
+        <div class="note-nav">
+          <span id="note-position"></span>
+          <button class="plain icon-btn" id="earlier" aria-label="Previous order on chart"><svg class="ico reverse"><use href="#arrow"/></svg></button>
+          <button class="plain icon-btn" id="later" aria-label="Next order on chart"><svg class="ico"><use href="#arrow"/></svg></button>
+        </div>
+        <div><div id="note-label"></div><p id="note-quote"></p></div>
+        <button class="link" id="note-ticket">Order details <svg class="ico"><use href="#arrow"/></svg></button>
+      </div>
+    </div>
+    <p class="caption"><b>Fig. 3</b> Minute-by-minute account returns during market hours (ET). Dashed lines track buy-and-hold QQQ and SPY. Cash earns no interest.</p>
+  </section>
+  <section id="orders" class="wrap section divider">
+    <div class="section-title">
+      <div>
+        <h2>Order Blotter</h2>
+        <p class="summary">216 submitted orders <span>·</span> 13 linked exits <span>·</span> 129 orders with fills</p>
+      </div>
+      <button id="clear-orders" class="link" hidden>Clear filters</button>
+    </div>
+    <div class="panel order-box">
+      <div class="order-list">
+        <div class="order-filters">
+          <div class="select"><select id="model-filter" aria-label="Order model"><option value="">All models</option></select></div>
+          <div class="select"><select id="day-filter" aria-label="Order date"><option value="">All dates</option></select></div>
+          <div class="select"><select id="asset-filter" aria-label="Order symbol"><option value="">All symbols</option></select></div>
+          <div class="select"><select id="status-filter" aria-label="Execution status"><option value="">All orders</option><option value="traded">With fills</option><option value="open">No fills</option><option value="buy">Buys</option><option value="sell">Sells</option></select></div>
+        </div>
+        <div class="order-head"><span>Time (ET)</span><span>Model</span><span>Side</span><span>Symbol</span><span>Status</span></div>
+        <div id="order-rows"></div>
+        <div class="pagination">
+          <span id="count" aria-live="polite"></span>
+          <button class="icon-btn plain" id="prev" aria-label="Previous orders"><svg class="ico reverse"><use href="#arrow"/></svg></button>
+          <button class="icon-btn plain" id="next" aria-label="Next orders"><svg class="ico"><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+      <article id="ticket" aria-label="Order details" aria-live="polite"></article>
+    </div>
+    <p class="caption">Times are broker submission times unless marked with an asterisk for first fill. Notes are excerpts from model outputs. A linked exit can execute without a new model decision.</p>
+  </section>
+  <section id="backtests" class="wrap section divider">
+    <div class="section-title">
+      <div>
+        <h2>Historical Backtests</h2>
+        <p class="summary">Mar 2 – Aug 31, 2026 <span>·</span> 127 sessions <span>·</span> 9 models</p>
+      </div>
+      <div class="frequency">
+        <span>Decision interval</span>
+        <div class="segment" id="intervals" role="group" aria-label="Backtest decision interval">
+          <button data-min="20" aria-pressed="true">20 min</button>
+          <button data-min="60" aria-pressed="false">1 hour</button>
+          <button data-min="120" aria-pressed="false">2 hours</button>
+          <button data-min="390" aria-pressed="false">Daily</button>
+        </div>
+      </div>
+    </div>
+    <div class="history-rail">
+      <output for="history-slider" class="when" id="history-date" aria-live="off"></output>
+      <input type="range" aria-label="Backtest session" min="0" max="127" value="127" id="history-slider">
+      <span id="history-day"></span>
+    </div>
+    <div class="history-guide"><div><span><i></i>Mean equity</span><span><i></i>Individual runs</span></div> <span>Open a model to compare runs</span></div>
+    <div id="multiples"></div>
+    <p class="caption"><b>Appendix D.3</b> Each run starts at $100,000. Charts use separate vertical scales. Bars show each run’s gain or loss relative to starting cash. Five runs per open-weight model and three per proprietary model at each interval.</p>
+  </section>
+</main>
+<footer class="wrap">
+  <a class="brand" href="#top"><img src="assets/mark.svg" width="26" height="25" alt="">SortinoStreet</a>
+  <button class="plain" data-dialog="credits">Credits</button>
+  <a href="#top">Back to top <svg class="ico up"><use href="#arrow"/></svg></a>
+</footer>
+<dialog id="demo-inspect">
+  <button class="plain icon-btn closer" aria-label="Close"><svg class="ico"><use href="#close"/></svg></button>
+  <h2></h2>
+  <div id="demo-inspect-body"></div>
+</dialog>
+<dialog id="figure-viewer">
+  <div class="figure-bar">
+    <h2></h2>
+    <button class="btn" id="figure-zoom" aria-pressed="false">Zoom in</button>
+    <button class="plain icon-btn closer" aria-label="Close figure"><svg class="ico"><use href="#close"/></svg></button>
+  </div>
+  <div class="figure-scroll" tabindex="0" aria-label="Figure"></div>
+  <p class="caption"></p>
+</dialog>
+<dialog id="paper-abstract">
+  <button class="plain icon-btn closer" aria-label="Close"><svg class="ico"><use href="#close"/></svg></button>
+  <div class="kicker"><i></i>Research paper</div>
+  <h2>SortinoStreet: Evaluating Persistent LLM Traders Against the Tape</h2>
+  <h3>Abstract</h3>
+  <p id="abstract">LLM agents increasingly act across multiple days, and financial trading makes this temporal dependence concrete: market research becomes executable orders whose consequences persist in account positions and memory. However, existing benchmarks rely on simplified market assumptions, and potential prior knowledge of market outcomes limits what their results reveal, leaving open whether agents can sustain trading under realistic constraints. To address this gap, we introduce SortinoStreet, a unified environment for stock, ETF, and option trading in broker-connected paper-trading and local backtest modes, alongside DayWeave, a reference harness that organizes daily trading routines through agent-maintained memory and skills while preserving model autonomy over research, memory, and execution. To rule out potential prior knowledge of market outcomes, we evaluate leading proprietary and open-weight models strictly on post-release market periods. Across paper-trading and backtest modes, our comprehensive evaluations show that some LLM agents can trade profitably, yet achieving sustained profitability remains challenging. Behavioral analysis across exposure, run-to-run consistency, and decision intervals offers insights into designing autonomous trading agents.</p>
+  <div class="actions"><a href="#overview" class="btn primary">How it works <svg class="ico down"><use href="#arrow"/></svg></a><button class="btn" data-dialog="citation">Cite paper</button></div>
+</dialog>
+<dialog id="citation">
+  <button class="plain icon-btn closer" aria-label="Close"><svg class="ico"><use href="#close"/></svg></button>
+  <h2>Cite this work</h2>
+  <pre id="bibtex">@misc{sortinostreet2026,
+  title = {{SortinoStreet}: Evaluating Persistent {LLM} Traders Against the Tape},
+  year = {2026}
+}</pre>
+  <button id="copy-bib" class="btn primary"><svg class="ico"><use href="#copy"/></svg><span>Copy BibTeX</span></button>
+</dialog>
+<dialog id="credits">
+  <button class="plain icon-btn closer" aria-label="Close"><svg class="ico"><use href="#close"/></svg></button>
+  <h2>Credits</h2>
+  <p>Performance data and order excerpts come from the SortinoStreet study. All experiments use simulated funds.</p>
+  <p>The decorative candlesticks are illustrative. The cover combines photographs of the <a href="https://www.pexels.com/photo/new-york-stock-exchange-architectural-facade-28958001/">New York Stock Exchange</a> and <a href="https://www.pexels.com/photo/lower-manhattan-skyline-19404348/">Lower Manhattan</a> from Pexels.</p>
+  <p>Model marks come from <a href="https://github.com/lobehub/lobe-icons">LobeHub Icons</a> under the <a href="assets/providers/LICENSE.lobe-icons">MIT license</a>. Trademarks belong to their respective owners.</p>
+  <p>Typefaces include <a href="assets/fonts/newsreader-LICENSE">Newsreader</a>, <a href="assets/fonts/geist-LICENSE">Geist</a> and <a href="assets/fonts/geist-mono-LICENSE">Geist Mono</a> under the SIL Open Font License.</p>
+</dialog>
+<dialog id="detail">
+  <button class="plain icon-btn closer" aria-label="Close"><svg class="ico"><use href="#close"/></svg></button>
+  <div id="runs"></div>
+</dialog>
+<dialog id="theater">
+  <button class="plain icon-btn closer" aria-label="Close chart"><svg class="ico"><use href="#close"/></svg></button>
+  <h3>Paper Trading</h3>
+</dialog>
+</body>
+</html>

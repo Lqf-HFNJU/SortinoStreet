@@ -9,6 +9,7 @@
 <div align="center">
 
 [![Project Page](https://img.shields.io/badge/Project%20Page-0f172a)](https://lqf-hfnju.github.io/SortinoStreet/)
+[![Paper PDF](https://img.shields.io/badge/Paper-PDF-bd502c)](sortinostreet.pdf)
 [![Installation](https://img.shields.io/badge/Installation-2563eb)](#installation)
 [![Quick Start](https://img.shields.io/badge/Quick%20Start-1666a3)](docs/QUICKSTART.md)
 [![Data Guide](https://img.shields.io/badge/Data%20Guide-008571)](docs/DATA.md)

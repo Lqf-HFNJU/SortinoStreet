@@ -2012,25 +2012,32 @@ tbody tr:hover {
     max-width: 100%;
   }
 }
-@media (max-width: 500px), (min-width: 761px) and (max-width: 940px) {
+@media (max-width: 620px), (min-width: 761px) and (max-width: 1130px) {
   .intro .actions {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: auto auto auto;
     max-width: 380px;
+  }
+  .intro .btn {
+    padding-inline: 8px;
   }
   .intro .btn.primary {
     grid-column: 1 / -1;
   }
 }
-@media (min-width: 761px) and (max-width: 940px) {
+@media (min-width: 761px) and (max-width: 1130px) {
   .intro .actions {
-    max-width: 42vw;
+    max-width: min(42vw, 380px);
   }
 }
 @media (max-width: 380px) {
   .btn {
     font-size: 12.5px;
     padding-inline: 10px;
+  }
+  .intro .btn {
+    padding-inline: 4px;
+    gap: 4px;
   }
   .actions {
     gap: 7px;

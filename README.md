@@ -9,7 +9,7 @@
 <div align="center">
 
 [![Project Page](https://img.shields.io/badge/Project%20Page-0f172a)](https://lqf-hfnju.github.io/SortinoStreet/)
-[![Paper PDF](https://img.shields.io/badge/Paper-PDF-bd502c)](sortinostreet.pdf)
+[![Paper](https://img.shields.io/badge/arXiv-2612.36412-b31b1b.svg)](https://arxiv.org/pdf/2612.36412)
 [![Installation](https://img.shields.io/badge/Installation-2563eb)](#installation)
 [![Quick Start](https://img.shields.io/badge/Quick%20Start-1666a3)](docs/QUICKSTART.md)
 [![Data Guide](https://img.shields.io/badge/Data%20Guide-008571)](docs/DATA.md)
@@ -48,12 +48,14 @@ Set `LLM_API_KEY` for your model in `.env`. See the [environment template](.env.
 ## Citation
 
 ```bibtex
-@misc{lu2026sortinostreet,
-  title  = {{SortinoStreet}: Evaluating Persistent {LLM} Traders Against the Tape},
-  author = {Quanfeng Lu and Yike Wang and Shuai Zhong and Jiayan Guo and
-            Sijun He and Ye Luo and Ping Luo},
-  year   = {2026},
-  url    = {https://github.com/Lqf-HFNJU/SortinoStreet}
+@misc{lu2026sortinostreetevaluatingpersistentllm,
+      title={SortinoStreet: Evaluating Persistent LLM Traders Against the Tape},
+      author={Quanfeng Lu and Yike Wang and Shuai Zhong and Jiayan Guo and Sijun He and Ye Luo and Ping Luo},
+      year={2026},
+      eprint={2612.36412},
+      archivePrefix={arXiv},
+      primaryClass={cs.CL},
+      url={https://arxiv.org/abs/2612.36412},
 }
 ```
 
